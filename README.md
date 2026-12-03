@@ -2,7 +2,7 @@
 
 **Problem & Idea:** Class 10 students who get a maths question wrong rarely need a full textbook solution—they need to see the exact line where *their* thinking broke, like a teacher circling one step in a notebook. **Maths Debugger** treats a student's handwritten attempt like buggy code: a vision LLM transcribes each line into SymPy-parsable form, a deterministic **SymPy** symbolic engine finds the first invalid transition (never trusting an LLM to judge maths), and an adaptive Socratic tutor creates cognitive conflict without ever leaking the answer.
 
-- **Demo Video (max 5 min):** `[Add your YouTube / Loom / Drive link here before submission]`
+- **Demo Video (4:45 min):** https://drive.google.com/file/d/1nz3GVzsQMxFwMoUlE96wFc0drP34t_cM/view?usp=sharing
 
 ---
 
