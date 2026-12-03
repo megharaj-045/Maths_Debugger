@@ -9,7 +9,6 @@
 ## Setup & Run (Local, One Command After Setup)
 
 ```bash
-git clone <your-repo-url>
 cd Seekho
 python -m venv venv
 # Windows PowerShell:
@@ -19,7 +18,6 @@ python -m venv venv
 
 pip install -r requirements.txt
 cp .env.example .env
-# Edit .env and add your LLM_API_KEY (or set LLM_PROVIDER=mock to test offline)
 
 uvicorn app.main:app --reload
 ```
