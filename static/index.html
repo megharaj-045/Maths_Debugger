@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maths Debugger — Seekho</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <div>
+        <h1 id="ui-app-title">Maths Debugger</h1>
+        <p id="ui-subtitle" class="subtitle">Treat your solution like buggy code — find the exact line, fix it yourself.</p>
+      </div>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button class="lang-btn active" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="hi">हिन्दी</button>
+      <button class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+      <button class="lang-btn" data-lang="hinglish">Hinglish</button>
+      <button class="lang-btn" data-lang="te">తెలుగు</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Upload & Demo Bar -->
+    <section class="card upload-bar">
+      <div class="upload-left">
+        <h2 id="ui-upload-title">1. Upload Notebook Photo</h2>
+        <p id="ui-upload-hint" class="muted">Upload a photo of your handwritten Class 10 maths attempt, or try a Demo Student.</p>
+      </div>
+      <div class="upload-actions">
+        <label class="btn btn-primary tap-target">
+          <input type="file" id="photo-input" accept="image/*" hidden />
+          <span>Upload Photo</span>
+        </label>
+        <button id="demo-a-btn" class="btn btn-outline tap-target">Demo: Student A (Quick)</button>
+        <button id="demo-b-btn" class="btn btn-outline tap-target">Demo: Student B (Confused)</button>
+        <button id="retake-btn" class="btn btn-ghost tap-target hidden">Retake / Upload New</button>
+      </div>
+    </section>
+
+    <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+    <!-- Main Workspace: Photo + Transcription on Left, Chat + Debugger on Right -->
+    <section id="workspace" class="workspace hidden">
+      <!-- Left Pane -->
+      <div class="pane left-pane">
+        <div class="card">
+          <div class="card-header">
+            <h3>Notebook Photo</h3>
+            <span id="question-badge" class="badge"></span>
+          </div>
+          <div class="photo-stage">
+            <img id="preview-img" alt="Uploaded handwritten maths attempt" />
+            <!-- Pencil circle highlight positioned dynamically on bug_line -->
+            <div id="bug-highlight" class="bug-highlight hidden" aria-hidden="true">
+              <span class="bug-tag">Bug Line</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Read & Confirm Steps</h3>
+            <button id="edit-toggle-btn" class="btn btn-sm btn-ghost">Edit What You Read</button>
+          </div>
+          <div id="steps-list" class="steps-list"></div>
+          <button id="confirm-btn" class="btn btn-primary btn-full tap-target">Confirm & Debug My Work</button>
+        </div>
+      </div>
+
+      <!-- Right Pane -->
+      <div class="pane right-pane">
+        <div id="chat-card" class="card chat-card hidden">
+          <div class="card-header">
+            <h3>AI Maths Tutor</h3>
+            <div class="upload-actions">
+              <button id="sim-quick-btn" type="button" class="btn btn-sm btn-outline">Quick Path</button>
+              <button id="sim-confused-btn" type="button" class="btn btn-sm btn-outline">Confused Path</button>
+            </div>
+          </div>
+          <div id="chat-messages" class="chat-messages"></div>
+
+          <div id="demo-script-bar" class="demo-script-bar hidden">
+            <span id="demo-script-label" class="muted"></span>
+            <button id="play-next-btn" class="btn btn-accent tap-target">Play Next Scripted Reply</button>
+          </div>
+
+          <form id="chat-form" class="chat-form">
+            <input
+              id="chat-input"
+              type="text"
+              placeholder="Type your fix or reply..."
+              autocomplete="off"
+            />
+            <button type="submit" id="send-btn" class="btn btn-primary tap-target">Send</button>
+          </form>
+          <div class="chat-helpers">
+            <button id="ask-answer-btn" type="button" class="btn btn-xs btn-ghost">Just tell me the answer</button>
+          </div>
+        </div>
+
+        <!-- Post-Solve Mastery: Summary, Break My Solution, Twin Problem -->
+        <div id="post-solve-area" class="hidden">
+          <div id="summary-card" class="card summary-card"></div>
+
+          <div id="bms-card" class="card bms-card">
+            <h3 id="ui-bms-title">Break My Solution (Mastery Check)</h3>
+            <p id="ui-bms-hint" class="muted">Tap the ONE buggy line below and explain what went wrong:</p>
+            <p id="bms-problem" class="math-box"></p>
+            <div id="bms-steps" class="bms-steps"></div>
+            <div class="bms-submit-row">
+              <input id="bms-explanation" type="text" placeholder="Explain why this line is wrong..." />
+              <button id="bms-submit-btn" class="btn btn-primary tap-target">Check Bug</button>
+            </div>
+            <div id="bms-feedback" class="feedback-msg"></div>
+          </div>
+
+          <div id="twin-card" class="card twin-card">
+            <h3 id="ui-twin-title">Twin Practice Problem</h3>
+            <p id="twin-problem" class="math-box"></p>
+            <div class="bms-submit-row">
+              <input id="twin-input" type="text" placeholder="e.g. x = 5" />
+              <button id="twin-submit-btn" class="btn btn-primary tap-target">Check Answer</button>
+            </div>
+            <div id="twin-feedback" class="feedback-msg"></div>
+          </div>
+        </div>
+
+        <!-- Live Debugger Panel -->
+        <div id="debugger-card" class="card debugger-card hidden">
+          <div class="card-header">
+            <h3 id="ui-debugger-title">Live Debugger Panel</h3>
+            <span id="dbg-mode" class="badge">SymPy Symbolic</span>
+          </div>
+          <div class="dbg-grid">
+            <div class="dbg-stat">
+              <span class="dbg-label" id="ui-bug-line-label">Bug Line</span>
+              <strong id="dbg-bug-line">—</strong>
+            </div>
+            <div class="dbg-stat">
+              <span class="dbg-label" id="ui-bug-type-label">Bug Type</span>
+              <strong id="dbg-bug-type">—</strong>
+            </div>
+            <div class="dbg-stat">
+              <span class="dbg-label" id="ui-confusion-label">Confusion Score</span>
+              <strong id="dbg-confusion">0 / 100</strong>
+            </div>
+            <div class="dbg-stat">
+              <span class="dbg-label" id="ui-path-label">Learning Path</span>
+              <strong id="dbg-path">undecided</strong>
+            </div>
+          </div>
+          <div class="dbg-chart-wrap">
+            <span class="dbg-label">Confusion Score Over Time</span>
+            <svg id="confusion-chart" viewBox="0 0 280 64" class="confusion-chart"></svg>
+          </div>
+          <div class="dbg-log-wrap">
+            <span class="dbg-label">Strategies Tried (no repeats)</span>
+            <ul id="dbg-strategies" class="dbg-strategies"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
