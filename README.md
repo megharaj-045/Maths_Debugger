@@ -1,4 +1,4 @@
-# Maths Debugger — Seekho AI Intern (Stage 1)
+# Maths Debugger 
 
 **Problem & Idea:** Class 10 students who get a maths question wrong rarely need a full textbook solution—they need to see the exact line where *their* thinking broke, like a teacher circling one step in a notebook. **Maths Debugger** treats a student's handwritten attempt like buggy code: a vision LLM transcribes each line into SymPy-parsable form, a deterministic **SymPy** symbolic engine finds the first invalid transition (never trusting an LLM to judge maths), and an adaptive Socratic tutor creates cognitive conflict without ever leaking the answer.
 
